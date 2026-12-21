@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://baggottsbots.github.io/septic-repair-estill-sc-breland-septic-solutions/sitemap.xml
+Sitemap: https://brelandsepticsolutions.com/sitemap.xml
