@@ -271,7 +271,13 @@ section{padding:clamp(65px,8vw,112px) 0}
 .svc .tag{display:none}
 .svc-toggle{background:none;border:0;color:var(--accent);font:700 15px var(--cond);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 0 0;text-align:left;cursor:pointer}
 .svc-toggle::before{content:"";position:absolute;inset:0}
-.svc-toggle::after{content:"+";display:grid;place-items:center;width:31px;height:31px;border-radius:50%;border:1px solid #f5b73e65;font:400 24px/1 var(--body);transition:transform .25s}
+.svc-toggle::after{
+  content:"";display:block;box-sizing:border-box;flex:0 0 32px;width:32px;height:32px;
+  border-radius:50%;border:1px solid #f5b73e65;
+  background:linear-gradient(currentColor,currentColor) center / 14px 2px no-repeat,
+             linear-gradient(currentColor,currentColor) center / 2px 14px no-repeat;
+  transition:transform .25s
+}
 .svc-toggle[aria-expanded=true]::after{transform:rotate(45deg)}
 .svc-detail{position:relative;padding-top:17px;margin-top:16px;border-top:1px solid var(--line)}
 .svc-detail a{color:var(--accent);display:inline-block;margin-top:14px;font-weight:600;text-underline-offset:5px}
@@ -281,7 +287,7 @@ section{padding:clamp(65px,8vw,112px) 0}
 .marquee span{color:#abb9c0;margin:0 30px}
 .signs{background:#10161a;color:var(--chalk)}
 .signs h2,.signs h3{color:white}
-.signs .eyebrow{color:var(--accent)}
+.signs .sec-head .eyebrow{color:var(--white)}
 .signs .eyebrow::before{background:var(--accent)}
 .signs .sec-head p:not(.eyebrow){color:#b4c0c6}
 .sign-list{gap:0 45px}
@@ -300,17 +306,54 @@ section{padding:clamp(65px,8vw,112px) 0}
 .about-photo{border:1px solid #ffffff24;border-radius:10px;aspect-ratio:1/1}
 .about-photo img{filter:saturate(.83) contrast(1.04);object-position:95% center}
 .about-photo figcaption{padding:48px 22px 20px;background:linear-gradient(transparent,#060b0edd)}
-.about .sig{align-items:center}
-.sig-portrait{width:82px;aspect-ratio:1;border-radius:50%;background:#202b31;border:1px solid #ffffff30}
-.sig-portrait img{margin-top:-28%}
+.about .sig{display:grid;grid-template-columns:clamp(88px,26vw,120px) minmax(0,1fr);align-items:center;gap:clamp(12px,2vw,22px)}
+.about .sig > div:last-child{padding-bottom:0;text-wrap:pretty}
+.about .sig .owner-portrait{display:block;width:100%;height:auto;margin-top:-18%}
+.about .sig .usdot{white-space:nowrap}
 .about .sig b{font-size:23px}
 #service-area{background:#090d10}
 .areas-grid{align-items:center}
 .county strong{color:white}
 .map{position:relative;aspect-ratio:1.25;border:1px solid #38464e;border-radius:12px;box-shadow:0 20px 60px #0003}
-.map iframe{filter:grayscale(.85) invert(.92) contrast(.95) hue-rotate(155deg)}
+.map iframe{display:block;filter:grayscale(.85) invert(.92) contrast(.95) hue-rotate(155deg)}
+/* The Google Maps iframe centers each selected town. Keep the gold pin
+   outside its color filter and above the map without intercepting taps. */
+.area-pin{
+  position:absolute;left:50%;top:50%;z-index:3;
+  width:48px;height:60px;
+  transform:translate(-50%,-100%);
+  pointer-events:none;user-select:none;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.85)) drop-shadow(0 0 6px rgba(245,183,62,.45))
+}
+.area-pin svg{display:block;width:100%;height:100%;overflow:visible}
+.area-pin.is-dropping svg{animation:area-pin-drop .55s cubic-bezier(.22,.75,.3,1) both}
+@keyframes area-pin-drop{
+  0%{transform:translateY(-48px);opacity:0}
+  35%{opacity:1}
+  65%{transform:translateY(0)}
+  82%{transform:translateY(-8px)}
+  100%{transform:translateY(0);opacity:1}
+}
+@media(max-width:639px){
+  .area-pin{width:44px;height:55px}
+}
+@media(prefers-reduced-motion:reduce){
+  .area-pin.is-dropping svg{animation:none}
+}
 .area-note{margin-top:24px;padding:19px 0;border-block:1px solid var(--iron);color:#c3cdd2}
 .area-note a{color:var(--accent);font-weight:600;text-underline-offset:4px}
+/* Service-area map: town chips re-pin the map */
+.area-map{min-width:0}
+.map-now{margin-top:16px;color:#b4c0c6;font-size:15px;line-height:1.5}
+.map-now strong{color:var(--accent);font-weight:600}
+.area-towns{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.area-towns a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--steel);color:#d5dde0;font:700 16px var(--cond);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+.area-towns a:hover{border-color:var(--accent);color:#fff}
+.area-towns a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#101416}
+/* Footer site credit */
+.legal .credit{flex:1 1 100%;font-size:11px;line-height:1.5;color:#84929a}
+.legal .credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.legal .credit a:hover{color:var(--accent)}
 .faq{background:#10161a}
 .faq summary{padding:23px 0;font-size:22px;letter-spacing:.01em}
 .faq summary::after{color:var(--accent);font-family:var(--body)}
@@ -400,7 +443,7 @@ footer a{overflow-wrap:anywhere}
 .svc-shot{position:relative;margin:-28px -28px 22px;aspect-ratio:16/10;overflow:hidden;background:var(--coal)}
 .svc-shot img,.route-shot img{width:100%;height:100%;object-fit:cover}
 .svc-shot figcaption,.route-shot figcaption{position:absolute;inset:auto 0 0;padding:36px 18px 12px;background:linear-gradient(transparent,rgba(5,10,13,.88));color:white;font:700 14px var(--cond);letter-spacing:.09em;text-transform:uppercase}
-.svc-shot + .num{top:12px;right:12px;padding:3px 8px;background:var(--ink);color:var(--accent);border-radius:3px}
+.svc .svc-shot + .num{top:12px;right:12px;padding:3px 8px;background:var(--ink);color:var(--accent);border-radius:3px}
 .route-shot{position:relative;aspect-ratio:2.4;margin-top:26px;overflow:hidden;border:1px solid var(--line);border-radius:var(--r)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .svc-shot img{transition:transform .55s ease-out}
